@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/root/data
+    environment:
+      - DB_PATH=/root/data/clients.db
+    restart: unless-stopped
+
+  sqlite:
+    image: nouchka/sqlite3:latest
+    container_name: sqlite_client
+    volumes:
+      - ./data:/data
+    stdin_open: true
+    tty: true
+    command: ["tail", "-f", "/dev/null"]
+    profiles:
+      - sqlite
