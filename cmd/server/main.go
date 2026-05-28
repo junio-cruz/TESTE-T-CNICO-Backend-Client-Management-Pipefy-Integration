@@ -17,7 +17,7 @@ func main() {
 	// Get database path from environment variable or use default
 	dbPath := os.Getenv("DB_PATH")
 	if dbPath == "" {
-		dbPath = "./clients.db"
+		dbPath = "./data/clients.db"
 	}
 
 	// Initialize database
