@@ -31,7 +31,7 @@ func main() {
 
 	// Initialize services
 	pipefyService := pipefy.NewPipefyService()
-	clientService := usecases.NewClientService(clientRepo, pipefyService)
+	clientService := usecases.NewClientUsecase(clientRepo, pipefyService)
 
 	// Initialize handlers
 	clientHandler := handlers.NewClientHandler(clientService)

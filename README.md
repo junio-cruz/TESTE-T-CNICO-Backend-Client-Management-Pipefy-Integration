@@ -232,7 +232,7 @@ curl -X POST http://localhost:8080/webhooks/pipefy/card-updated \
   -d '{
     "event_id": "evt_123",
     "card_id": "card_456",
-    "cliente_email": "joao.silva@example.com",
+    "cliente_email": "junio.cruz@example.com",
     "timestamp": "2026-05-18T12:00:00Z"
   }'
 ```

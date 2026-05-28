@@ -8,10 +8,10 @@ import (
 )
 
 type WebhookHandler struct {
-	usecase *usecases.ClientService
+	usecase *usecases.ClientUsecase
 }
 
-func NewWebhookHandler(usecase *usecases.ClientService) *WebhookHandler {
+func NewWebhookHandler(usecase *usecases.ClientUsecase) *WebhookHandler {
 	return &WebhookHandler{usecase: usecase}
 }
 

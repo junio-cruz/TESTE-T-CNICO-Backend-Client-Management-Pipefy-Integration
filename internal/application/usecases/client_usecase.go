@@ -5,39 +5,21 @@ import (
 	"mundo-invest-client-management/internal/domain/entities"
 	"mundo-invest-client-management/internal/infra/database/repository"
 	"mundo-invest-client-management/internal/infra/pipefy"
-	"regexp"
 )
 
-type ClientService struct {
+type ClientUsecase struct {
 	repo          *repository.ClientRepository
 	pipefyService *pipefy.PipefyService
 }
 
-func NewClientService(repo *repository.ClientRepository, pipefyService *pipefy.PipefyService) *ClientService {
-	return &ClientService{
+func NewClientUsecase(repo *repository.ClientRepository, pipefyService *pipefy.PipefyService) *ClientUsecase {
+	return &ClientUsecase{
 		repo:          repo,
 		pipefyService: pipefyService,
 	}
 }
 
-func (s *ClientService) CreateClient(req *entities.CreateClientRequest) (*entities.Client, error) {
-	// Validation
-	if req.Nome == "" {
-		return nil, errors.New("nome is required")
-	}
-	if req.Email == "" {
-		return nil, errors.New("email is required")
-	}
-	if !isValidEmail(req.Email) {
-		return nil, errors.New("invalid email format")
-	}
-	if req.TipoSolicitacao == "" {
-		return nil, errors.New("tipo_solicitacao is required")
-	}
-	if req.ValorPatrimonio <= 0 {
-		return nil, errors.New("valor_patrimonio must be greater than 0")
-	}
-
+func (s *ClientUsecase) CreateClient(req *entities.CreateClientRequest) (*entities.Client, error) {
 	// Create client model
 	client := &entities.Client{
 		Nome:            req.Nome,
@@ -65,7 +47,7 @@ func (s *ClientService) CreateClient(req *entities.CreateClientRequest) (*entiti
 	return client, nil
 }
 
-func (s *ClientService) ProcessWebhook(req *entities.WebhookRequest) error {
+func (s *ClientUsecase) ProcessWebhook(req *entities.WebhookRequest) error {
 	// Check idempotency - has this event been processed?
 	processed, err := s.repo.EventProcessed(req.EventID)
 	if err != nil {
@@ -105,9 +87,4 @@ func (s *ClientService) ProcessWebhook(req *entities.WebhookRequest) error {
 	}
 
 	return nil
-}
-
-func isValidEmail(email string) bool {
-	emailRegex := regexp.MustCompile(`^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`)
-	return emailRegex.MatchString(email)
 }

@@ -28,7 +28,7 @@ func TestCreateClient(t *testing.T) {
 
 	clientRepo := repository.NewClientRepository(database.DB)
 	pipefyService := pipefy.NewPipefyService()
-	clientService := usecases.NewClientService(clientRepo, pipefyService)
+	clientService := usecases.NewClientUsecase(clientRepo, pipefyService)
 	clientHandler := handlers.NewClientHandler(clientService)
 
 	reqBody := entities.CreateClientRequest{
@@ -62,7 +62,7 @@ func TestCreateClientInvalidEmail(t *testing.T) {
 
 	clientRepo := repository.NewClientRepository(database.DB)
 	pipefyService := pipefy.NewPipefyService()
-	clientService := usecases.NewClientService(clientRepo, pipefyService)
+	clientService := usecases.NewClientUsecase(clientRepo, pipefyService)
 	clientHandler := handlers.NewClientHandler(clientService)
 
 	reqBody := entities.CreateClientRequest{
@@ -88,7 +88,7 @@ func TestWebhookCardUpdated(t *testing.T) {
 
 	clientRepo := repository.NewClientRepository(database.DB)
 	pipefyService := pipefy.NewPipefyService()
-	clientService := usecases.NewClientService(clientRepo, pipefyService)
+	clientService := usecases.NewClientUsecase(clientRepo, pipefyService)
 	webhookHandler := handlers.NewWebhookHandler(clientService)
 
 	// First, create a client
@@ -131,7 +131,7 @@ func TestWebhookCardUpdatedLowPriority(t *testing.T) {
 
 	clientRepo := repository.NewClientRepository(database.DB)
 	pipefyService := pipefy.NewPipefyService()
-	clientService := usecases.NewClientService(clientRepo, pipefyService)
+	clientService := usecases.NewClientUsecase(clientRepo, pipefyService)
 	webhookHandler := handlers.NewWebhookHandler(clientService)
 
 	// Create a client with patrimonio < 200000
@@ -174,7 +174,7 @@ func TestWebhookDuplicateEvent(t *testing.T) {
 
 	clientRepo := repository.NewClientRepository(database.DB)
 	pipefyService := pipefy.NewPipefyService()
-	clientService := usecases.NewClientService(clientRepo, pipefyService)
+	clientService := usecases.NewClientUsecase(clientRepo, pipefyService)
 	webhookHandler := handlers.NewWebhookHandler(clientService)
 
 	// Create a client
